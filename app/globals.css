@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-bone text-ink;
+  font-family: var(--font-sans);
+  background-image: radial-gradient(circle at 15% 15%, rgba(224, 107, 62, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(47, 123, 97, 0.08), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(29, 39, 51, 0.06), transparent 45%);
+}
+
+.scroll-snap-x {
+  scroll-snap-type: x mandatory;
+}
+
+.scroll-snap-start {
+  scroll-snap-align: start;
+}
