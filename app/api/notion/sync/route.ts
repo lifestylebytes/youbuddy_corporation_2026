@@ -156,6 +156,8 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    const targetDayParam = new URL(request.url).searchParams.get("day");
+    const targetDay = targetDayParam ? Number(targetDayParam) : null;
     const pages = await fetchAllPages();
 
     const plans = new Map<number, {
@@ -185,6 +187,10 @@ export async function POST(request: NextRequest) {
       const dayNumber = parsedDay ?? (dateText && earliestDate
         ? Math.max(1, Math.floor((new Date(dateText).getTime() - new Date(earliestDate).getTime()) / 86400000) + 1)
         : 1);
+
+      if (targetDay && dayNumber !== targetDay) {
+        return [];
+      }
 
       if (!plans.has(dayNumber)) {
         plans.set(dayNumber, {
@@ -287,7 +293,12 @@ export async function POST(request: NextRequest) {
       .upsert(flattenedTasks, { onConflict: "notion_id" });
     if (taskError) throw taskError;
 
-    return NextResponse.json({ ok: true, plans: planRows.length, tasks: tasks.length });
+    return NextResponse.json({
+      ok: true,
+      plans: planRows.length,
+      tasks: tasks.length,
+      filteredDay: targetDay ?? null
+    });
   } catch (error) {
     return NextResponse.json({ error: (error as Error).message }, { status: 500 });
   }

@@ -1,0 +1,15 @@
+{
+  "name": "Buddy Business HQ",
+  "short_name": "BuddyBiz",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F2",
+  "theme_color": "#F7F5F2",
+  "icons": [
+    {
+      "src": "/branding/logo.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

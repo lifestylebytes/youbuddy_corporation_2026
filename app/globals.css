@@ -9,9 +9,9 @@
 body {
   @apply bg-bone text-ink;
   font-family: var(--font-sans);
-  background-image: radial-gradient(circle at 15% 15%, rgba(224, 107, 62, 0.08), transparent 45%),
-    radial-gradient(circle at 85% 10%, rgba(47, 123, 97, 0.08), transparent 40%),
-    radial-gradient(circle at 50% 90%, rgba(29, 39, 51, 0.06), transparent 45%);
+  background-image: radial-gradient(circle at 15% 15%, rgba(224, 123, 95, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(43, 116, 107, 0.08), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(31, 42, 55, 0.06), transparent 45%);
 }
 
 .scroll-snap-x {
@@ -20,4 +20,19 @@ body {
 
 .scroll-snap-start {
   scroll-snap-align: start;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s ease-out;
 }

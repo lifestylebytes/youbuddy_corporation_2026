@@ -3,7 +3,9 @@ create extension if not exists "uuid-ossp";
 create table if not exists profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   email text not null unique,
+  display_name text,
   is_pro boolean not null default false,
+  is_admin boolean not null default false,
   plan text not null default 'basic',
   start_date date not null,
   created_at timestamptz not null default now()
@@ -175,6 +177,27 @@ create policy "messages_read" on community_messages
 create policy "messages_write" on community_messages
   for insert with check (auth.uid() = user_id);
 
+create table if not exists push_subscriptions (
+  id uuid primary key default uuid_generate_v4(),
+  user_id uuid not null references profiles(id) on delete cascade,
+  endpoint text not null unique,
+  subscription jsonb not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table push_subscriptions enable row level security;
+
+create policy "push_read_self" on push_subscriptions
+  for select using (auth.uid() = user_id);
+
+create policy "push_insert_self" on push_subscriptions
+  for insert with check (auth.uid() = user_id);
+
+create policy "push_update_self" on push_subscriptions
+  for update using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
 insert into storage.buckets (id, name, public)
 values ('challenge-videos', 'challenge-videos', false)
 on conflict (id) do nothing;
@@ -221,3 +244,14 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
+
+alter table profiles add column if not exists display_name text;
+alter table profiles add column if not exists is_admin boolean not null default false;
+
+create or replace function public.day_completion_count(target_day int)
+returns int
+language sql
+security definer
+as $$
+  select count(*)::int from daily_stamps where day_number = target_day;
+$$;

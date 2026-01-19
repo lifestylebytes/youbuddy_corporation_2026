@@ -1,19 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { saveSentences } from "@/lib/tasks";
 
 export default function SentenceForm({
   userId,
   taskId,
-  onSaved
+  onSaved,
+  className,
+  title = "실전 문장 작성",
+  description = "모르거나 새로 나온 문장을 3개 적어주세요.",
+  prompts
 }: {
   userId: string;
   taskId: string;
   onSaved?: () => void;
+  className?: string;
+  title?: string;
+  description?: string;
+  prompts?: string[];
 }) {
-  const [lines, setLines] = useState<string[]>(["", "", ""]);
+  const inputPrompts = useMemo(
+    () => (prompts && prompts.length ? prompts : ["문장 1", "문장 2", "문장 3"]),
+    [prompts]
+  );
+  const [lines, setLines] = useState<string[]>(inputPrompts.map(() => ""));
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setLines(inputPrompts.map(() => ""));
+  }, [inputPrompts]);
 
   const onChange = (index: number, value: string) => {
     setLines((prev) => prev.map((item, i) => (i === index ? value : item)));
@@ -31,9 +47,9 @@ export default function SentenceForm({
   };
 
   return (
-    <div className="rounded-xl bg-paper p-5 shadow-card">
-      <h3 className="text-lg font-semibold">실전 문장 작성</h3>
-      <p className="mt-1 text-sm text-ash">오늘 배운 표현으로 3문장을 적어주세요.</p>
+    <div className={`flex h-full flex-col rounded-xl bg-paper p-5 shadow-card ${className ?? ""}`}>
+      <h3 className="text-lg font-semibold">{title}</h3>
+      <p className="mt-1 text-sm text-ash">{description}</p>
       <div className="mt-4 space-y-3">
         {lines.map((line, index) => (
           <input
@@ -41,12 +57,12 @@ export default function SentenceForm({
             value={line}
             onChange={(event) => onChange(index, event.target.value)}
             className="w-full rounded-lg border border-slate/20 px-3 py-2 text-sm"
-            placeholder={`문장 ${index + 1}`}
+            placeholder={inputPrompts[index] ?? `문장 ${index + 1}`}
           />
         ))}
       </div>
       <button
-        className="mt-4 w-full rounded-full bg-moss px-4 py-2 text-sm font-semibold text-paper"
+        className="mt-auto w-full rounded-full bg-moss px-4 py-2 text-sm font-semibold text-paper"
         onClick={onSubmit}
         disabled={saving}
       >

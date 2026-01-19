@@ -71,7 +71,7 @@ export default function DayDetailPage() {
 
       <section className="mt-6 grid gap-4 md:grid-cols-2">
         {tasks.map((task) => (
-          <TaskCard key={task.id} task={task} onComplete={() => {}} disabled />
+          <TaskCard key={task.id} task={task} onComplete={() => {}} disabled showAction={false} />
         ))}
       </section>
     </AppShell>

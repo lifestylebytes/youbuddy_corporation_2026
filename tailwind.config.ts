@@ -5,13 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#101217",
-        ash: "#5A606B",
-        bone: "#F7F5F2",
+        ink: "#0F141A",
+        ash: "#59606B",
+        bone: "#F6F3EE",
         paper: "#FFFFFF",
-        ember: "#E06B3E",
-        moss: "#2F7B61",
-        slate: "#1D2733"
+        ember: "#E07B5F",
+        moss: "#2B746B",
+        slate: "#1F2A37"
       },
       boxShadow: {
         card: "0 12px 30px rgba(16, 18, 23, 0.12)"
